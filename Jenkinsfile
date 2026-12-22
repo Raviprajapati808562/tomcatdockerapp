@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -11,33 +12,45 @@ pipeline {
 
         stage('Maven Build') {
             steps {
-                bat 'mvn clean package -DskipTests'
+                sh 'mvn clean package -DskipTests'
+            }
+        }
+
+        stage('Verify WAR') {
+            steps {
+                sh 'ls -lh target/Car-API-App.war'
             }
         }
 
         stage('Docker Build') {
             steps {
-                bat 'docker build -t car-api:latest .'
+                sh 'docker build -t car-api:latest .'
             }
         }
 
         stage('Stop Old Container') {
             steps {
-                bat '''
-                docker stop car-api-container || exit 0
-                docker rm car-api-container || exit 0
+                sh '''
+                    docker stop car-api-container || true
+                    docker rm car-api-container || true
                 '''
             }
         }
 
         stage('Run Container') {
             steps {
-                bat '''
-                docker run -d ^
-                --name car-api-container ^
-                -p 9095:8080 ^
-                car-api:latest
+                sh '''
+                    docker run -d \
+                    --name car-api-container \
+                    -p 9095:8080 \
+                    car-api:latest
                 '''
+            }
+        }
+
+        stage('Verify Deployment') {
+            steps {
+                sh 'docker ps'
             }
         }
     }
