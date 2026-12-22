@@ -12,6 +12,7 @@
 	<groupId>com.car</groupId>
 	<artifactId>CarApi</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
+	<packaging>war</packaging>
 	<name>CarApi</name>
 	<description>This is CAR</description>
 	<url />
