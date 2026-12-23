@@ -8,6 +8,7 @@ public class CarControler {
 
 	@GetMapping("getCar")
 	public String getCarData() {
+		System.out.println("getCarData");
 		return "Fetching data from CAR API by uisng restTemplate !!!";
 
 	}
