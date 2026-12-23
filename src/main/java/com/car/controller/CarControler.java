@@ -9,7 +9,7 @@ public class CarControler {
 	@GetMapping("getCar")
 	public String getCarData() {
 		System.out.println("getCarData");
-		return "Fetching data from CAR API by uisng restTemplate !!!";
+		return "Fetching data from CAR API by using restTemplate deployed using docker and jenkins!!!";
 
 	}
 
