@@ -50,7 +50,11 @@ pipeline {
 
         stage('Verify Deployment') {
             steps {
-                sh 'docker ps'
+                sh '''
+                    sleep 5
+                    docker ps -a
+                    docker logs --tail 100 car-api-container
+                '''
             }
         }
     }
